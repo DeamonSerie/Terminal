@@ -1,0 +1,86 @@
+[package]
+name = "terminal-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+codec.workspace = true
+scale-info.workspace = true
+frame-executive = { version = "49.0.0", default-features = false }
+frame-support = { version = "49.0.1", default-features = false }
+frame-system = { version = "49.0.0", default-features = false }
+frame-system-rpc-runtime-api = { version = "44.0.0", default-features = false }
+pallet-balances = { version = "51.0.2", default-features = false }
+pallet-assets = { version = "54.0.1", default-features = false }
+pallet-timestamp = { version = "49.0.0", default-features = false }
+pallet-transaction-payment = { version = "50.0.0", default-features = false }
+pallet-contracts = { version = "51.0.0", default-features = false }
+pallet-aura = { version = "49.0.0", default-features = false }
+pallet-grandpa = { version = "50.0.0", default-features = false }
+sp-api = { version = "44.0.0", default-features = false }
+sp-block-builder = { version = "44.0.0", default-features = false }
+sp-core = { version = "43.0.0", default-features = false }
+sp-consensus-aura = { version = "0.50.0", default-features = false }
+sp-consensus-grandpa = { version = "31.0.0", default-features = false }
+sp-inherents = { version = "44.0.0", default-features = false }
+sp-io = { version = "49.0.0", default-features = false }
+sp-offchain = { version = "44.0.0", default-features = false }
+sp-runtime = { version = "49.0.0", default-features = false }
+sp-session = { version = "46.0.0", default-features = false }
+sp-std = { version = "14.0.0", default-features = false }
+sp-transaction-pool = { version = "44.0.0", default-features = false }
+sp-version = { version = "47.0.0", default-features = false }
+terminal-primitives = { path = "../primitives", default-features = false }
+pallet-nodes = { path = "../pallets/nodes", default-features = false }
+pallet-subnets = { path = "../pallets/subnets", default-features = false }
+pallet-ai-models = { path = "../pallets/ai-models", default-features = false }
+pallet-ai-jobs = { path = "../pallets/ai-jobs", default-features = false }
+pallet-compute = { path = "../pallets/compute", default-features = false }
+
+[features]
+default = ["std"]
+std = [
+    "codec/std",
+    "scale-info/std",
+    "frame-executive/std",
+    "frame-support/std",
+    "frame-system/std",
+    "frame-system-rpc-runtime-api/std",
+    "pallet-balances/std",
+    "pallet-assets/std",
+    "pallet-timestamp/std",
+    "pallet-transaction-payment/std",
+    "pallet-contracts/std",
+    "pallet-aura/std",
+    "pallet-grandpa/std",
+    "sp-consensus-aura/std",
+    "sp-consensus-grandpa/std",
+    "sp-api/std",
+    "sp-block-builder/std",
+    "sp-core/std",
+    "sp-inherents/std",
+    "sp-io/std",
+    "sp-offchain/std",
+    "sp-runtime/std",
+    "sp-session/std",
+    "sp-std/std",
+    "sp-transaction-pool/std",
+    "sp-version/std",
+    "terminal-primitives/std",
+    "pallet-nodes/std",
+    "pallet-subnets/std",
+    "pallet-ai-models/std",
+    "pallet-ai-jobs/std",
+    "pallet-compute/std",
+]
+runtime-benchmarks = [
+    "frame-support/runtime-benchmarks",
+    "frame-system/runtime-benchmarks",
+    "pallet-balances/runtime-benchmarks",
+]
+try-runtime = [
+    "frame-support/try-runtime",
+    "frame-system/try-runtime",
+    "pallet-balances/try-runtime",
+]
